@@ -1,0 +1,16 @@
+# —— 密钥，绝不提交 ——
+.env
+
+# —— 运行时数据 / 日志 ——
+data/*.db
+*.log
+
+# —— Python ——
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# —— 临时 / 参考文件 ——
+例子.html
+_*.py

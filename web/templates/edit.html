@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% set page = "edit" %}
+{% block body %}
+{% if msg %}<div class="msg {{ 'ok' if ok else 'err' }}">{{ msg }}</div>{% endif %}
+{% if locked %}
+<div class="msg err">服务器未设置 <code>CONFIG_EDIT_TOKEN</code>，在线编辑已禁用（防止被人乱改）。
+在 .env 里设一个口令并重启网页即可开启。</div>
+{% endif %}
+
+<div class="card">
+  <h2>编辑 radar_config.yaml</h2>
+  <form method="post">
+    <textarea name="yaml" spellcheck="false">{{ text }}</textarea>
+    <div style="display:flex; gap:12px; align-items:center; margin-top:12px">
+      <input type="password" name="token" placeholder="编辑口令"
+             {{ 'disabled' if locked }}>
+      <button type="submit" {{ 'disabled' if locked }}>保存</button>
+      <span style="color:var(--mut);font-size:13px">保存后需重启 main.py 生效</span>
+    </div>
+  </form>
+</div>
+{% endblock %}

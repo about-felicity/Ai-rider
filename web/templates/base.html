@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 资讯雷达</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  {% if bg_video %}
+  <video class="bg-video" autoplay muted loop playsinline preload="auto">
+    <source src="{{ bg_video }}" type="video/mp4">
+  </video>
+  {% endif %}
+  <div class="bg-overlay"></div>
+
+  <header>
+    <h1>📡 AI 资讯雷达</h1>
+    <nav>
+      <a href="{{ url_for('index') }}" class="{{ 'on' if page=='index' }}">看板</a>
+      <a href="{{ url_for('edit') }}" class="{{ 'on' if page=='edit' }}">编辑配置</a>
+    </nav>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+  <script src="{{ url_for('static', filename='glow.js') }}"></script>
+</body>
+</html>

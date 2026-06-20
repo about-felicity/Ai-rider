@@ -1,0 +1,55 @@
+# ============================================================
+#  AI 资讯雷达 · 用户配置（改这个文件即可，无需动代码）
+#  也可在网页 /edit 里在线编辑保存。改完重启 main.py 生效。
+# ============================================================
+
+# —— 网页 ——
+web:
+  # 全屏背景视频（4K 滑雪）。换成自己的 mp4 直链即可；留空则用动态渐变背景。
+  # 若加载慢，可改用较小的 2560x1440 版：.../15484297_1440_2560_60fps.mp4
+  background_video: "https://videos.pexels.com/video-files/36517535/15484298_2160_3840_60fps.mp4"
+
+# —— 调度与推送 ——
+schedule:
+  daily_time: "09:30"          # 每天几点开始推（24h，北京时间）
+  push_interval_seconds: 120   # 每条推送间隔秒数（防刷屏/Bark限流），120=2分钟
+  push_limit: 10               # 每轮最多推几条；0=不限
+
+# —— 打分阈值（≥此分才推，越高越精）——
+score_threshold: 7
+
+# —— 兴趣画像（决定 LLM 打分，最重要的旋钮）——
+interests:
+  like:    "AI 视频/剪辑工具；Agent 框架与实战案例；AI 工作流/自动化；值得 star 的新开源项目；新模型发布、模型重大版本更新、开源模型权重释出。"
+  dislike: "纯学术论文细节；融资/商业新闻；巨头口水战；已知旧工具的小版本迭代。"
+
+# —— 来源加权（仅影响排序：外网/推特优先靠前；不改变阈值过滤）——
+source_weights:
+  twitter: 3
+  hackernews: 2
+  reddit_localllama: 2
+  techcrunch_ai: 2
+  theverge_ai: 2
+  producthunt: 1
+  github_trending: 1
+  qbitai: 0                    # 国内源，降低优先级
+
+# —— 扒哪些平台 ——（删掉某段=不扒该平台）
+sources:
+  rss:                         # 通用 RSS：加一行就多一个源
+    - { name: github_trending,  url: "https://mshibanami.github.io/GitHubTrendingRSS/daily/all.xml" }
+    - { name: hackernews_show,  url: "https://hnrss.org/show" }
+    - { name: huggingface_blog, url: "https://huggingface.co/blog/feed.xml" }
+    - { name: openai_blog,      url: "https://openai.com/blog/rss.xml" }
+    - { name: qbitai,           url: "https://www.qbitai.com/feed" }
+    - { name: techcrunch_ai,    url: "https://techcrunch.com/category/artificial-intelligence/feed/" }
+    - { name: theverge_ai,      url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" }
+
+  hackernews:   { enabled: true, story_type: showstories, limit: 30 }
+  huggingface:  { enabled: true, kind: models, sort: trendingScore, limit: 30 }
+  producthunt:  { enabled: true }
+  reddit:       { subreddits: [LocalLLaMA] }
+
+  twitter:                     # 走 nitter 镜像，实例随时可能挂，注意核对
+    accounts: [OpenAI, AnthropicAI, GoogleDeepMind, huggingface, LangChainAI, ylecun]
+    nitter_instances: [nitter.net, xcancel.com]

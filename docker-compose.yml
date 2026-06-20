@@ -1,0 +1,25 @@
+services:
+  # 调度器：每天定点采集→打分→逐条推送
+  ai-radar:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "main.py"]
+    volumes:
+      # :z 是 CentOS/SELinux 必需，否则容器读写挂载会被拒绝
+      - ./data:/app/data:z                 # SQLite 持久化，重启不丢去重/历史
+      - ./radar_config.yaml:/app/radar_config.yaml:z   # 配置热挂载，改完重启容器生效
+    # 如需代理访问外网：取消下一行注释，或在 .env 设置 HTTP_PROXY
+    # network_mode: host
+
+  # 网页看板 + 在线编辑配置
+  ai-radar-web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "web/app.py"]
+    ports:
+      - "8000:8000"                       # 浏览器访问 http://服务器IP:8000
+    volumes:
+      - ./data:/app/data:z
+      - ./radar_config.yaml:/app/radar_config.yaml:z

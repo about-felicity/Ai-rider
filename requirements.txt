@@ -1,0 +1,8 @@
+feedparser>=6.0.11
+httpx>=0.27.0
+APScheduler>=3.10.4
+python-dotenv>=1.0.1
+PyYAML>=6.0.1
+Flask>=3.0.0
+# 可选：仅「无 RSS、有反爬」的网页源需要，未用可不装
+# scrapling>=0.2.9

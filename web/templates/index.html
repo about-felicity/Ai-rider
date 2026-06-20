@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% set page = "index" %}
+{% block body %}
+{% set sc = cfg.get("schedule", {}) %}
+{% set src = cfg.get("sources", {}) %}
+
+<div class="card">
+  <h2>调度 / 推送</h2>
+  <div class="grid">
+    <div><div class="k">每天采集</div><div class="v">{{ sc.get("daily_time","-") }}</div></div>
+    <div><div class="k">逐条间隔</div><div class="v">{{ sc.get("push_interval_seconds",0) }}s</div></div>
+    <div><div class="k">每轮上限</div><div class="v">{{ sc.get("push_limit",0) or "不限" }}</div></div>
+    <div><div class="k">打分阈值</div><div class="v">{{ cfg.get("score_threshold","-") }}</div></div>
+    <div><div class="k">累计已推</div><div class="v">{{ total }}</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>扒哪些平台</h2>
+  {% for f in src.get("rss", []) %}<span class="pill">{{ f.name }}</span>{% endfor %}
+  {% if src.get("hackernews", {}).get("enabled") %}<span class="pill">hackernews</span>{% endif %}
+  {% if src.get("huggingface", {}).get("enabled") %}<span class="pill">huggingface</span>{% endif %}
+  {% if src.get("producthunt", {}).get("enabled") %}<span class="pill">producthunt</span>{% endif %}
+  {% for s in src.get("reddit", {}).get("subreddits", []) %}<span class="pill">reddit/{{ s }}</span>{% endfor %}
+  {% for a in src.get("twitter", {}).get("accounts", []) %}<span class="pill">𝕏 @{{ a }}</span>{% endfor %}
+</div>
+
+<div class="sec-title">最近推送 · {{ items|length }} 条</div>
+<div class="bento-grid">
+  {% for it in items %}
+  {% set cls = 'feature' if loop.index0 == 0 else ('wide' if loop.index0 % 5 == 4 else '') %}
+  <a class="bento-item {{ cls }}" href="{{ it.url }}" target="_blank" rel="noopener">
+    {% if it.image %}
+    <div class="bi-img"><img src="{{ it.image }}" loading="lazy"
+         onerror="this.parentElement.style.display='none'"></div>
+    {% endif %}
+    <div class="bi-body">
+      <span class="bi-score">★ {{ it.score }}</span>
+      <div class="bi-title">{{ it.title }}</div>
+      <div class="bi-src">{{ it.source }} · {{ it.ts }}</div>
+      <p class="bi-sum">{{ it.summary }}</p>
+      {% if it.tags %}<div class="bi-tags">
+        {% for t in it.tags.split(',') if t %}<span>{{ t }}</span>{% endfor %}
+      </div>{% endif %}
+    </div>
+  </a>
+  {% else %}
+  <div class="empty" style="grid-column:1/-1">还没有推送记录。跑一次
+    <code>python main.py --once</code> 后这里就有了。</div>
+  {% endfor %}
+</div>
+{% endblock %}
